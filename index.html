@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Behnam Pishali, photographer. Portrait, studio, editorial and analog street photography.">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Behnam Pishali Photography</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@300;400&display=swap">
+<style>
+/* Layout: one centred axis. Wordmark, quiet nav, a stage that fills the rest of the window, one-line footer. */
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0A; --fg:#FFFFFF; --muted:#999999; --faint:#7A7A7A; --line:#2A2A2A;
+  --display:'Jost','Century Gothic','Avenir Next',Futura,sans-serif;
+  --ui:'Inter','Helvetica Neue',Arial,sans-serif;
+  --fade:900ms; --gutter:clamp(40px,5vw,72px); --arrow:26px;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-weight:300;font-size:13px;
+  display:flex;flex-direction:column;overflow:hidden;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+
+/* header */
+header{flex:none;text-align:center;padding-block:clamp(14px,2.6vh,26px) clamp(10px,1.8vh,18px)}
+.mark{display:inline-block;font-family:var(--display);font-weight:300;text-transform:uppercase;
+  font-size:clamp(13px,1.55vw,21px);letter-spacing:.3em;margin-right:-.3em;line-height:1.5;white-space:nowrap}
+.mark span{white-space:nowrap}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(18px,3vw,38px)}
+.main-nav{margin-top:clamp(8px,1.4vh,14px)}
+.brk{display:none}
+nav a{display:inline-block;position:relative;font-size:12px;letter-spacing:.2em;margin-right:-.2em;text-transform:lowercase;color:var(--muted);padding:4px 0;transition:color .25s}
+nav a::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a:hover,nav a[aria-current]{color:var(--fg)}
+nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
+.sub-nav{margin-top:8px}
+.sub-nav a{font-size:11px;color:var(--faint)}
+.sub-nav a:hover,.sub-nav a[aria-current]{color:var(--fg)}
+
+/* stage */
+main{flex:1;min-height:0;position:relative;margin-block:clamp(4px,1.2vh,12px)}
+.view{position:absolute;inset:0}
+.stage{position:absolute;inset:0;outline:none}
+.slide{position:absolute;inset:0 var(--gutter);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--fade) ease;pointer-events:none}
+.slide.on{opacity:1}
+.slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
+.zone{position:absolute;top:0;bottom:0;width:42%;z-index:2;display:flex;align-items:center;color:var(--muted);transition:color .25s}
+.zone:hover{color:var(--fg)}
+.zone.next{justify-content:flex-end}
+.zone svg{flex:none;width:var(--arrow);height:var(--arrow)}
+.zone.prev{left:0;cursor:pointer}
+.zone.next{right:0;cursor:pointer}
+.zone:focus-visible{outline-offset:-6px}
+
+/* text pages */
+.page{overflow:auto;display:flex;align-items:center;justify-content:center}
+.page-inner{max-width:60ch;padding-block:24px;margin:auto}
+.page h1{font-family:var(--display);font-weight:300;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+.page p{font-size:clamp(14px,1.15vw,16px);line-height:1.9;color:#D9D9D9;margin:0 0 1.4em}
+.sig{font-family:var(--display);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:36px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr auto;gap:18px 28px;align-items:baseline}
+dt{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+dd{margin:0;font-size:clamp(15px,1.3vw,18px);letter-spacing:.03em;user-select:all;min-width:0;overflow-wrap:anywhere}
+.copy{font-size:11px;letter-spacing:.2em;text-transform:lowercase;color:var(--faint);transition:color .25s;min-width:5.5em;text-align:right}
+.copy:hover{color:var(--fg)}
+
+/* footer */
+footer{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;
+  padding-block:clamp(10px,1.8vh,16px);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+footer .mail{user-select:all;color:var(--muted)}
+.ctl{display:flex;align-items:center;gap:18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctl button{letter-spacing:.2em;text-transform:lowercase;color:var(--muted);transition:color .25s;min-width:4.6em;text-align:right}
+.ctl button:hover{color:var(--fg)}
+.info{display:flex;gap:8px 22px;flex-wrap:wrap}
+
+@media (max-width:640px){
+  :root{--gutter:26px;--arrow:20px}
+  .mark{font-size:13px;letter-spacing:.26em;margin-right:-.26em;white-space:normal}
+  .mark span{display:block}
+  .mark span+span{font-size:10px;color:var(--muted);margin-top:2px}
+  nav ul{gap:4px 13px}
+  .brk{display:block;flex-basis:100%;height:0;margin-top:-8px}
+  nav a{font-size:10.5px;letter-spacing:.12em;margin-right:-.12em}
+  nav a::after{right:.12em}
+  .sub-nav a{font-size:10px}
+  dl{grid-template-columns:1fr auto;gap:6px 16px}
+  dt{grid-column:1/-1;margin-top:16px}
+  footer{justify-content:center;text-align:center}
+  .info{justify-content:center;order:2;width:100%}
+  .ctl{order:1}
+}
+@media (prefers-reduced-motion:reduce){:root{--fade:0ms} nav a::after{transition:none}}
+</style>
+
+</head>
+<body>
+<header>
+  <a class="mark" href="#home" aria-label="Behnam Pishali Photography Portfolio, home"><span>Behnam Pishali</span> <span>Photography Portfolio</span></a>
+  <nav class="main-nav" aria-label="Main"><ul id="mainNav"></ul></nav>
+  <nav class="sub-nav" aria-label="Portfolio sections" id="subWrap" hidden><ul id="subNav"></ul></nav>
+</header>
+
+<main>
+  <section class="view" id="gallery" aria-roledescription="slideshow" aria-label="Photographs">
+    <div class="stage" id="stage">
+      <div class="slide" id="layerA"><img alt="" draggable="false"></div>
+      <div class="slide" id="layerB"><img alt="" draggable="false"></div>
+      <button class="zone prev" id="prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="zone next" id="next" aria-label="Next photograph"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
+
+  <section class="view page" id="about" hidden>
+    <div class="page-inner">
+      <h1>About</h1>
+      <p>In portrait photography, the essence of an image begins long before the shutter is pressed. It begins with connection, trust, and the dialogue between the photographer and the person in front of the lens.</p>
+      <p>My approach is to capture what already exists — the character, presence, and subtle expressions of each individual — while interpreting them through my own perspective in that moment. The result becomes more than a portrait; it becomes an artifact, a timeless reflection of how someone was seen and experienced.</p>
+      <div class="sig">Behnam Pishali</div>
+    </div>
+  </section>
+
+  <section class="view page" id="contact" hidden>
+    <div class="page-inner">
+      <h1>Contact</h1>
+      <dl>
+        <dt>Email</dt><dd id="vEmail">behpi915@gmail.com</dd><button class="copy" data-copy="vEmail" id="copyEmail">copy</button>
+        <dt>Phone</dt><dd id="vPhone">+98 919 889 7038</dd><button class="copy" data-copy="vPhone" id="copyPhone">copy</button>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="info"><span>© 2026 Behnam Pishali</span><span class="mail">behpi915@gmail.com</span></div>
+  <div class="ctl" id="ctl">
+    <button id="toggle" aria-pressed="false">play</button>
+    <span id="count" aria-live="off">01 / 18</span>
+  </div>
+</footer>
+
+<script>
+/* ---- configuration: edit these lists to add sections, pages or photographs ---- */
+const NAV = [
+  {id:'home', label:'home'},
+  {id:'portfolio', label:'portfolio'},
+  {id:'street', label:'street photography (analog)', newRowOnPhones:true},
+  {id:'about', label:'about'},
+  {id:'contact', label:'contact'}
+];
+const SECTIONS = [
+  {id:'portfolio', label:'all'},
+  {id:'portrait', label:'portrait'},
+  {id:'studio', label:'studio'},
+  {id:'editorial', label:'editorial'},
+  {id:'series', label:'black & white'},
+  {id:'colour', label:'colour'}
+];
+const PHOTOS = [{"n":"hero","c":"portrait","alt":"Black and white portrait of a woman in a sheer black top, looking at the camera","w":2000,"h":1333,"sw":1000},{"n":"wall","c":"portrait","alt":"Black and white portrait of a woman in a paisley top leaning against a wall","w":2000,"h":1803,"sw":1000},{"n":"profile","c":"portrait","alt":"Black and white portrait of a seated woman glancing to the side","w":1333,"h":2000,"sw":1000},{"n":"stool","c":"portrait","alt":"Black and white full-length portrait of a woman seated on a wooden stool","w":1333,"h":2000,"sw":1000},{"n":"shirt","c":"portrait","alt":"Black and white portrait of a woman in a white shirt, in profile","w":2000,"h":1486,"sw":1000},{"n":"blazer-profile","c":"portrait","alt":"Black and white portrait of a woman in a pale blazer looking to the side","w":2000,"h":1363,"sw":1000},{"n":"blazer-front","c":"portrait","alt":"Warm-toned monochrome portrait of a woman in a pale blazer, looking at the camera","w":2000,"h":1373,"sw":1000},{"n":"mirror","c":"editorial","alt":"Black and white photograph of a woman seen from behind, her face reflected in a curved mirror","w":1047,"h":2000,"sw":1000},{"n":"fringe","c":"editorial","alt":"Black and white photograph of a woman in a fringed jacket leaning across a folding chair","w":2000,"h":1333,"sw":1000},{"n":"blazer-lean","c":"editorial","alt":"Black and white photograph of a woman in an oversized blazer leaning forward and looking up","w":1333,"h":2000,"sw":1000},{"n":"leo3","c":"studio","alt":"Black and white studio photograph of a woman in leopard-print trousers seated facing the camera","w":1671,"h":2000,"sw":1000},{"n":"leo1","c":"studio","alt":"Black and white studio photograph of a seated woman in profile","w":822,"h":1280,"sw":1000},{"n":"leo2","c":"studio","alt":"Black and white studio photograph of a woman leaning on the back of a stool","w":838,"h":1280,"sw":1000},{"n":"crouch","c":"studio","alt":"Black and white studio photograph of a woman crouched on a stool in ripped jeans","w":1333,"h":2000,"sw":1000},{"n":"pony","c":"studio","alt":"Black and white studio photograph of a woman holding out her ponytail","w":1793,"h":2000,"sw":1000},{"n":"denim","c":"studio","alt":"Black and white studio photograph of a woman resting her head on her hand","w":853,"h":1280,"sw":1000},{"n":"chair","c":"studio","alt":"Black and white studio photograph of a woman in a blazer seated backwards on a chair, chin on her hand","w":1506,"h":2000,"sw":1000},{"n":"halter","c":"studio","alt":"Black and white studio photograph of a woman with her arms raised above her head","w":1672,"h":2000,"sw":1000},{"n":"down","c":"series","alt":"Black and white photograph of a woman looking down, hands at her waist","w":853,"h":1280,"sw":1000},{"n":"hands","c":"series","alt":"Black and white photograph of a woman with her hands raised to her mouth","w":853,"h":1280,"sw":1000},{"n":"st-canal","c":"street","alt":"Black and white street photograph of a canal with iron bridges and an aircraft mounted above a museum","w":2000,"h":1500,"sw":1000},{"n":"st-colonnade","c":"street","alt":"Black and white street photograph of a concrete colonnade beside a tree, a figure seated in its shadow","w":2000,"h":1425,"sw":1000},{"n":"st-towers","c":"street","alt":"Black and white street photograph of two figures in silhouette on wet paving between tall towers","w":2000,"h":1332,"sw":1000},{"n":"st-plane","c":"street","alt":"Black and white photograph looking up at an aircraft mounted on a glass museum building","w":981,"h":655,"sw":981},{"n":"st-dome","c":"street","alt":"Black and white street photograph of people beneath a large circular opening in a latticed roof","w":2000,"h":1329,"sw":1000},{"n":"st-clock","c":"street","alt":"Black and white street photograph of a square with a large clock on a glass hall and a tower beside it","w":2000,"h":1334,"sw":1000},{"n":"st-mural","c":"street","alt":"Black and white photograph of apartment buildings under a cloudy sky, a mural on the end wall","w":2000,"h":1332,"sw":1000},{"n":"room","c":"colour","alt":"Colour portrait of a woman in warm interior light","w":2000,"h":1334,"sw":1000},{"n":"blazer","c":"colour","alt":"Colour portrait of a woman in a cream blazer and blue shirt","w":853,"h":1280,"sw":1000},{"n":"sofa","c":"colour","alt":"Colour photograph of a woman on a mustard sofa holding a pink shoe like a phone","w":853,"h":1280,"sw":1000},{"n":"lean","c":"colour","alt":"Colour photograph of a woman leaning toward the camera","w":853,"h":1280,"sw":1000}];
+const INTERVAL = 5000;
+
+/* ---- elements ---- */
+const $ = id => document.getElementById(id);
+const layers = [$('layerA'), $('layerB')];
+const stage = $('stage'), toggle = $('toggle'), count = $('count');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let set = PHOTOS, idx = 0, front = 0, playing = false, timer = null, hovering = false, route = '';
+
+$('mainNav').innerHTML = NAV.map(n => `${n.newRowOnPhones ? '<li class="brk" role="presentation"></li>' : ''}<li><a href="#${n.id}" data-id="${n.id}">${n.label}</a></li>`).join('');
+$('subNav').innerHTML = SECTIONS.map(n => `<li><a href="#${n.id}" data-id="${n.id}">${n.label}</a></li>`).join('');
+
+/* ---- images: whole photograph, never cropped, never larger than its real size ---- */
+function pick(p){
+  const g = parseFloat(getComputedStyle(layers[0]).left) || 0, sw = stage.clientWidth - 2 * g, sh = stage.clientHeight, ar = p.w / p.h;
+  const h = Math.min(sh, sw / ar, p.h), w = h * ar;
+  const need = Math.max(w, h) * (window.devicePixelRatio || 1);
+  return `img/${p.n}-${need <= p.sw * 1.05 ? 's' : 'l'}.jpg`;
+}
+function paint(layer, p){
+  const img = layer.firstElementChild;
+  img.style.maxWidth = `min(100%, ${p.w}px)`;
+  img.style.maxHeight = `min(100%, ${p.h}px)`;
+  img.width = p.w; img.height = p.h;
+  img.alt = p.alt;
+  img.src = pick(p);
+  return img;
+}
+function show(i, instant){
+  idx = (i + set.length) % set.length;
+  const p = set[idx], incoming = layers[1 - front], outgoing = layers[front];
+  const img = paint(incoming, p);
+  const swap = () => {
+    if (instant){ layers.forEach(l => l.style.transition = 'none'); }
+    incoming.classList.add('on'); outgoing.classList.remove('on');
+    incoming.removeAttribute('aria-hidden'); outgoing.setAttribute('aria-hidden','true');
+    if (instant){ incoming.offsetWidth; layers.forEach(l => l.style.transition = ''); }
+    front = 1 - front;
+  };
+  if (img.complete && img.naturalWidth) swap();
+  else { img.onload = () => { img.onload = null; swap(); }; img.onerror = img.onload; }
+  count.textContent = String(idx + 1).padStart(2,'0') + ' / ' + String(set.length).padStart(2,'0');
+  const nxt = set[(idx + 1) % set.length]; new Image().src = pick(nxt);
+}
+const step = d => { show(idx + d); restart(); };
+
+/* ---- autoplay ---- */
+function restart(){
+  clearInterval(timer); timer = null;
+  if (playing && !hovering && !document.hidden && set.length > 1) timer = setInterval(() => show(idx + 1), INTERVAL);
+}
+function setPlaying(v){
+  playing = v;
+  toggle.textContent = v ? 'pause' : 'play';
+  toggle.setAttribute('aria-pressed', String(v));
+  toggle.setAttribute('aria-label', v ? 'Pause slideshow' : 'Play slideshow');
+  restart();
+}
+
+/* ---- routing on plain #names ---- */
+function go(){
+  let r = (location.hash || '#home').slice(1);
+  const isSection = SECTIONS.some(s => s.id === r);
+  if (r !== 'home' && r !== 'street' && r !== 'about' && r !== 'contact' && !isSection) r = 'home';
+  if (r === route) return; route = r;
+  const gallery = r === 'home' || r === 'street' || isSection;
+  $('gallery').hidden = !gallery; $('about').hidden = r !== 'about'; $('contact').hidden = r !== 'contact';
+  $('ctl').hidden = !gallery; $('subWrap').hidden = !isSection;
+  const top = isSection ? 'portfolio' : r;
+  document.querySelectorAll('#mainNav a').forEach(a => a.dataset.id === top ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('#subNav a').forEach(a => a.dataset.id === r ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (gallery){
+    set = r === 'home' ? PHOTOS : r === 'portfolio' ? PHOTOS.filter(p => p.c !== 'street') : PHOTOS.filter(p => p.c === r);
+    requestAnimationFrame(() => { show(0, true); setPlaying(r === 'home' && !reduce); });
+  } else setPlaying(false);
+}
+
+/* ---- controls ---- */
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+toggle.addEventListener('click', () => setPlaying(!playing));
+stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse'){ hovering = true; restart(); } });
+stage.addEventListener('pointerleave', () => { hovering = false; restart(); });
+document.addEventListener('visibilitychange', restart);
+document.addEventListener('keydown', e => {
+  if ($('gallery').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
+  else if (e.key === ' ' && !/^(A|BUTTON)$/.test(document.activeElement.tagName) || (e.key === ' ' && document.activeElement.classList.contains('zone'))){ e.preventDefault(); setPlaying(!playing); }
+});
+let tx = null, ty = 0, swiped = false;
+stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; swiped = false; }, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ swiped = true; step(dx < 0 ? 1 : -1); }
+}, {passive:true});
+stage.addEventListener('click', e => { if (swiped){ e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+stage.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!$('gallery').hidden) paint(layers[front], set[idx]); }, 200); });
+
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const el = $(b.dataset.copy), text = el.textContent.trim();
+  try { await navigator.clipboard.writeText(text); b.textContent = 'copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'selected'; }
+  setTimeout(() => b.textContent = 'copy', 1800);
+}));
+
+addEventListener('hashchange', go);
+go();
+</script>
+</body>
+</html>

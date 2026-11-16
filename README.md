@@ -1,0 +1,27 @@
+# Behnam Pishali Photography Portfolio
+
+A dark, gallery-style portfolio website: one full-window slideshow, portfolio sections, an analog street photography tab, an about page and a contact page.
+
+## Files
+
+- `index.html`: the whole site (markup, styles and script in one file).
+- `img/`: every photograph in two sizes, `name-l.jpg` (up to 2000 px) and `name-s.jpg` (up to 1000 px). The page picks the size that fits the screen.
+
+There is no build step and no dependency. Open `index.html` in a browser, or upload the folder to any static host (GitHub Pages, Netlify, and so on).
+
+## Editing
+
+Everything editable sits at the top of the `<script>` block in `index.html`:
+
+- `NAV`: the main menu items.
+- `SECTIONS`: the portfolio sections.
+- `PHOTOS`: one entry per photograph, in display order. `n` is the file name, `c` is its section, `w` and `h` are the pixel size of the large file, `alt` is the description read by screen readers.
+- `INTERVAL`: seconds per photo during autoplay, in milliseconds.
+
+To add a photograph, save the two sizes into `img/` and add an entry to `PHOTOS`.
+
+## Behaviour
+
+- Photos are always shown whole: never cropped, stretched, or enlarged past their real size.
+- Home plays automatically and pauses while the mouse is over the image. Sections start paused.
+- Arrows on either side of the photo, the left and right arrow keys, and swiping all change the photo. Space pauses and resumes.
