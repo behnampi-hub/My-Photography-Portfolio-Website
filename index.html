@@ -53,6 +53,22 @@ main{flex:1;min-height:0;position:relative;margin-block:clamp(4px,1.2vh,12px)}
 .zone.next{right:0;cursor:pointer}
 .zone:focus-visible{outline-offset:-6px}
 
+/* thumbnail carousel: every photo of the section, whole and uncropped, in one scrolling row */
+.thumbs{flex:none;--th:56px;margin-bottom:clamp(2px,.8vh,8px)}
+.track{position:relative;display:flex;justify-content:safe center;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:none;padding:6px var(--gutter) 8px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent)}
+.track::-webkit-scrollbar{display:none}
+.thumb{flex:none;position:relative;height:var(--th);opacity:.38;transition:opacity .3s ease}
+.thumb img{display:block;height:100%;width:auto;user-select:none;-webkit-user-drag:none}
+.thumb:hover{opacity:.8}
+.thumb[aria-current]{opacity:1}
+.thumb::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--fg);transform:scaleX(0);transition:transform .3s ease}
+.thumb[aria-current]::after{transform:scaleX(1)}
+.thumb:focus-visible{outline-offset:3px}
+@media (max-height:640px){.thumbs{--th:40px}}
+
 /* text pages */
 .page{overflow:auto;display:flex;align-items:center;justify-content:center}
 .page-inner{max-width:60ch;padding-block:24px;margin:auto}
@@ -86,11 +102,13 @@ footer .mail{user-select:all;color:var(--muted)}
   nav a::after{right:.12em}
   dl{grid-template-columns:1fr auto;gap:6px 16px}
   dt{grid-column:1/-1;margin-top:16px}
+  .thumbs{--th:42px}
+  .track{gap:7px}
   footer{justify-content:center;text-align:center}
   .info{justify-content:center;order:2;width:100%}
   .ctl{order:1}
 }
-@media (prefers-reduced-motion:reduce){:root{--fade:0ms} nav a::after{transition:none}}
+@media (prefers-reduced-motion:reduce){:root{--fade:0ms} nav a::after,.thumb,.thumb::after{transition:none}}
 </style>
 
 </head>
@@ -130,6 +148,10 @@ footer .mail{user-select:all;color:var(--muted)}
     </div>
   </section>
 </main>
+
+<div class="thumbs" id="thumbs" role="group" aria-label="Choose a photograph" hidden>
+  <div class="track" id="track"></div>
+</div>
 
 <footer>
   <div class="info"><span>© 2026 Behnam Pishali</span><span class="mail">behpi915@gmail.com</span></div>
@@ -192,9 +214,26 @@ function show(i, instant){
   if (img.complete && img.naturalWidth) swap();
   else { img.onload = () => { img.onload = null; swap(); }; img.onerror = img.onload; }
   count.textContent = String(idx + 1).padStart(2,'0') + ' / ' + String(set.length).padStart(2,'0');
+  markThumb();
   const nxt = set[(idx + 1) % set.length]; new Image().src = pick(nxt);
 }
 const step = d => { show(idx + d); restart(); };
+
+/* ---- thumbnail carousel (Street and Portrait only) ---- */
+const thumbs = $('thumbs'), track = $('track');
+function buildThumbs(){
+  track.innerHTML = set.map((p, i) => `<button class="thumb" data-i="${i}" aria-label="Photograph ${i + 1} of ${set.length}"><img src="img/${p.n}-t.jpg" width="${p.w}" height="${p.h}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('');
+}
+function markThumb(){
+  if (thumbs.hidden) return;
+  const t = track.children[idx]; if (!t) return;
+  [...track.children].forEach(b => b === t ? b.setAttribute('aria-current','true') : b.removeAttribute('aria-current'));
+  track.scrollTo({left: t.offsetLeft - (track.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'});
+}
+track.addEventListener('click', e => { const b = e.target.closest('.thumb'); if (b){ show(+b.dataset.i); restart(); } });
+track.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth){ track.scrollLeft += e.deltaY; e.preventDefault(); }
+}, {passive:false});
 
 /* ---- autoplay ---- */
 function restart(){
@@ -218,9 +257,11 @@ function go(){
   const gallery = r === 'home' || r === 'portrait' || r === 'street';
   $('gallery').hidden = !gallery; $('about').hidden = r !== 'about'; $('contact').hidden = r !== 'contact';
   $('ctl').hidden = !gallery;
+  thumbs.hidden = !(r === 'street' || r === 'portrait');
   document.querySelectorAll('#mainNav a').forEach(a => a.dataset.id === r ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   if (gallery){
     set = r === 'home' ? PHOTOS.filter(p => p.home) : r === 'street' ? PHOTOS.filter(p => p.c === 'street') : PHOTOS.filter(p => p.c !== 'street');
+    if (!thumbs.hidden) buildThumbs();
     requestAnimationFrame(() => { show(0, true); setPlaying(r === 'home' && !reduce); });
   } else setPlaying(false);
 }
